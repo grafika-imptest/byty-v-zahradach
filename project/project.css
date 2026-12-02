@@ -342,3 +342,48 @@ html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__lead { text-wrap: bal
 	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__copy .panoramaHero__quickSearchItem { width: clamp(112px, 7.4vw, 134px) !important; padding-left: 16px !important; padding-right: 12px !important; }
 	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__copy .panoramaHero__quickSearchSubmit { padding: 0 20px 0 16px !important; }
 }
+
+/* --- Zástupný makléř (Magnific, vyříznutý) -------------------------------------- */
+/* Kontakt + detail bytu: fotka místo iniciál */
+.rfAvatar--photo { overflow: hidden; background: #e9eee5; padding: 0; }
+.rfAvatar--photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+section.topContact .entityBox .rfAvatar--photo { width: 140px; height: 140px; }
+@media (max-width: 639px) { section.topContact .entityBox .rfAvatar--photo { width: 104px; height: 104px; } }
+/* Formulář nad patičkou: makléř ukotvený ke spodní hraně sekce, karta kontaktu ZA ním, text karty vlevo od něj nezakrytý */
+html.rf-on section.rfLead.bvzHasAgent { position: relative; overflow: hidden; padding-bottom: 0 !important; }
+html.rf-on section.rfLead.bvzHasAgent .container > .content { padding-bottom: clamp(48px, 5vw, 80px); }
+html.rf-on section.rfLead.bvzHasAgent .bvzAgentCut { position: absolute; right: var(--rf-gutter); bottom: 0; z-index: 3; height: min(600px, 96%); width: auto; max-width: none; pointer-events: none; filter: drop-shadow(0 18px 28px rgb(0 0 0 / .28)); }
+html.rf-on .bvzAgentCol { min-height: 500px; display: flex !important; align-items: center; }
+html.rf-on .bvzAgentCol .rfLead__card { position: relative; z-index: 2; width: 100%; max-width: none; margin: 0 !important; padding: 32px calc(min(600px, 96%) * 0.62 + 24px) 32px 32px; min-height: 230px; display: flex; align-items: center; }
+html.rf-on .bvzAgentCol .rfLead__card > div { position: relative; z-index: 4; }
+.bvzAgentNote { margin: 12px 0 0 !important; font: 400 1.25rem/1.3 Urbanist, sans-serif; color: #6b6f66; }
+@media (min-width: 960px) {
+	/* karta na šířku sloupce; vpravo místo pro postavu (postava ~ 0,72 šířky : výška) */
+	html.rf-on .bvzAgentCol .rfLead__card { padding-right: clamp(220px, 23vw, 380px); }
+	html.rf-on section.rfLead.bvzHasAgent .bvzAgentCut { height: min(560px, 92%); right: calc(var(--rf-gutter) + 8px); }
+}
+@media (max-width: 959px) {
+	html.rf-on .bvzAgentCol { min-height: 0; display: block !important; padding-bottom: 340px; }
+	html.rf-on .bvzAgentCol .rfLead__card { padding: 24px !important; min-height: 0; }
+	html.rf-on section.rfLead.bvzHasAgent .bvzAgentCut { right: 50%; transform: translateX(50%); height: 340px; }
+}
+section.topContact .entityBox .content a { display: inline-flex; align-items: center; gap: 10px; }
+.bvzAgentNote--light { color: rgb(255 255 255 / .75) !important; }
+@media (max-width: 959px) {
+	html.rf-on section.rfLead.bvzHasAgent .container > .content { padding-bottom: 0; }
+	html.rf-on .bvzAgentCol { padding-bottom: 330px; }
+}
+@media (min-width: 960px) and (max-width: 1279px) {
+	/* úzký sloupec: karta nahoře celá čitelná, makléř pod ní u spodní hrany */
+	html.rf-on .bvzAgentCol { display: block !important; min-height: 0; padding-bottom: 350px; }
+	html.rf-on .bvzAgentCol .rfLead__card { padding: 24px !important; min-height: 0; }
+	html.rf-on section.rfLead.bvzHasAgent .container > .content { padding-bottom: 0; }
+	html.rf-on section.rfLead.bvzHasAgent .container > .content > div { align-items: flex-start; }
+	html.rf-on section.rfLead.bvzHasAgent .bvzAgentCut { height: 360px; right: calc(var(--rf-gutter) + 40px); }
+}
+/* ≥ 1280 px: makléř vlevo na kartě (left dopočítá project.js), text karty vpravo */
+@media (min-width: 1280px) {
+	html.rf-on section.rfLead.bvzHasAgent .bvzAgentCut { right: auto; }
+	html.rf-on .bvzAgentCol .rfLead__card { padding: 32px 44px 32px 72px !important; justify-content: flex-start; width: max-content; max-width: 100%; margin-left: auto !important; margin-right: 56px !important; position: relative; top: -48px; min-height: 0; }
+	html.rf-on .bvzAgentCol { justify-content: flex-end; }
+}

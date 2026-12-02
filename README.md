@@ -58,6 +58,10 @@ fotografie hrubé stavby 8–9/2026, katalog 10/2025. Místa v okolí: OpenStree
   `project/media/`, při výměně zvýšit `MEDIA_V` v tools/project.mjs (teď 3).
 - Výběr pater (interaktivní dům): rozšířený JPEG vizualizace 5 (výřez v project/make-viz.mjs), silueta a pásy podlaží v tools/project.mjs (FLOOR_LINES, HOUSE_OUTLINE).
 
+- **Zástupný makléř** (Magnific, 2. 12. 2026): `project/img/makler.webp` (vyříznutý, stojí na spodní hraně formuláře nad patičkou,
+  karta kontaktu za ním — `project/project.js` + `.bvzAgent*` v project.css) a `makler-avatar.webp` (Kontakt, detail bytu).
+  Fotka je AI, u skutečného jména Jiří Zralý s poznámkou „Fotografie je zástupná“ — **před spuštěním nahradit jeho skutečnou fotkou.**
+
 ## Připomínky klienta 27. 10. 2026 (zapracováno)
 
 Kolaudace Q2 2027 na úvodu · Sportovní centrum Řepy s plaveckou halou vyzdviženo (úvod, Lokalita) ·

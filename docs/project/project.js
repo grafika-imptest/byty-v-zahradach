@@ -128,4 +128,34 @@
 		if ('MutationObserver' in window) new MutationObserver(apply).observe(box, { childList: true, subtree: true });
 	})();
 
+	/* Formulář nad patičkou: vyříznutý zástupný makléř stojí na spodní hraně sekce, karta kontaktu je za ním (karta vzniká až po načtení) */
+	(function () {
+		var tries = 0;
+		(function wait() {
+			var sec = document.querySelector('section.rfLead'), card = sec && sec.querySelector('.rfLead__card');
+			if (!card) { if (++tries < 40) setTimeout(wait, 150); return; }
+			if (sec.querySelector('.bvzAgentCut')) return;
+			var css = document.querySelector('link[href*="/project/project.css"]');
+			var img = document.createElement('img');
+			img.className = 'bvzAgentCut';
+			img.alt = '';
+			img.loading = 'lazy';
+			img.src = (css ? css.getAttribute('href') : '').split('?')[0].replace('project.css', 'img/makler.webp');
+			sec.appendChild(img);
+			card.parentNode.classList.add('bvzAgentCol');
+			sec.classList.add('bvzHasAgent');
+			// ≥ 1280 px: makléř stojí na levé části karty, text karty je vpravo od něj
+			function place() {
+				if (window.innerWidth < 1280) { img.style.left = ''; return; }
+				// malá karta vpravo, makléř stojí vlevo a loktem zasahuje ~46 px do karty (viditelná postava ≈ 90 % šířky obrázku)
+				var c = card.getBoundingClientRect(), r = sec.getBoundingClientRect();
+				if (img.offsetWidth) img.style.left = Math.round(c.left - r.left - img.offsetWidth * 0.9 + 46) + 'px';
+			}
+			place();
+			img.addEventListener('load', place);
+			window.addEventListener('resize', place);
+			if (!card.querySelector('.bvzAgentNote')) card.querySelector('div').insertAdjacentHTML('beforeend', '<p class="bvzAgentNote">Fotografie je zástupná.</p>');
+		})();
+	})();
+
 })();

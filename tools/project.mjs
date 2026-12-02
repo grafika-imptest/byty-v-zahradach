@@ -310,9 +310,9 @@ function kontakty(root) {
 	const t = tc.querySelector('.text');
 	t.querySelector('h1').set_content('Chcete vědět víc?');
 	t.querySelector('p.subtitle').set_content('Rádi vám projekt představíme a domluvíme prohlídku.');
-	t.querySelector('.entityBox picture')?.replaceWith(`<span class="rfAvatar" aria-hidden="true">${P.contact.name.split(' ').map(s => s[0]).join('')}</span>`);
+	t.querySelector('.entityBox picture')?.replaceWith(`<span class="rfAvatar rfAvatar--photo" aria-hidden="true"><img src="${IMG('makler-avatar.webp')}" alt="" loading="lazy"></span>`);
 	const c = t.querySelector('.entityBox .content');
-	c.set_content(`<h3>${esc(P.contact.name)}</h3><p class="subtitle">${esc(P.contact.role)}</p><p><a href="${P.contact.phoneHref}"><picture><img src="${u('/www/Development/images/svg/mobileContact.svg')}" alt="" data-uk-svg></picture><span>${P.contact.phone}</span></a></p><p><a href="mailto:${P.contact.email}"><picture><img src="${u('/www/Development/images/svg/mailContact.svg')}" alt="" data-uk-svg></picture><span>${P.contact.email}</span></a></p>`);
+	c.set_content(`<h3>${esc(P.contact.name)}</h3><p class="subtitle">${esc(P.contact.role)}</p><p><a href="${P.contact.phoneHref}"><picture><img src="${u('/www/Development/images/svg/mobileContact.svg')}" alt="" data-uk-svg></picture><span>${P.contact.phone}</span></a></p><p><a href="mailto:${P.contact.email}"><picture><img src="${u('/www/Development/images/svg/mailContact.svg')}" alt="" data-uk-svg></picture><span>${P.contact.email}</span></a></p><p class="bvzAgentNote bvzAgentNote--light">Fotografie je zástupná.</p>`);
 	t.querySelector('.bottom').set_content(`<strong>${esc(P.developer.name)}</strong><span>${esc(P.developer.address)}</span><span>IČO ${P.developer.ico}</span>`);
 	const mw = tc.querySelector('.mapWrapper');
 	mw.set_content(mapDiv('kontakty'));
@@ -376,7 +376,7 @@ function unitPage(root, x) {
 	bo.querySelector('form')?.setAttribute('action', unitUrl(x));
 	const box = bo.querySelector('.colleagueBox');
 	box.querySelector('.companyLogo').set_content(logo());
-	box.querySelector('.colleagueBoxTop').set_content(`<div class="uk-grid-small" data-uk-grid><div class="uk-width-auto"><span class="rfAvatar" aria-hidden="true">${P.contact.name.split(' ').map(s => s[0]).join('')}</span></div><div class="uk-width-expand"><div class="about"><h3>${esc(P.contact.name)}</h3><p class="perex">${esc(P.contact.role)}</p><a href="${P.contact.phoneHref}" title="Telefon" class="next-link white"><span class="ico"><img loading="lazy" src="${u('/www/Development/images/svg/phone.svg')}" alt="" data-uk-svg></span><span>${P.contact.phone}</span></a><a href="mailto:${P.contact.email}" title="E-mail" class="next-link white"><span class="ico"><img loading="lazy" src="${u('/www/Development/images/svg/email.svg')}" alt="" data-uk-svg></span><span>${P.contact.email}</span></a></div></div></div>`);
+	box.querySelector('.colleagueBoxTop').set_content(`<div class="uk-grid-small" data-uk-grid><div class="uk-width-auto"><span class="rfAvatar rfAvatar--photo" aria-hidden="true"><img src="${IMG('makler-avatar.webp')}" alt="" loading="lazy"></span></div><div class="uk-width-expand"><div class="about"><h3>${esc(P.contact.name)}</h3><p class="perex">${esc(P.contact.role)}</p><a href="${P.contact.phoneHref}" title="Telefon" class="next-link white"><span class="ico"><img loading="lazy" src="${u('/www/Development/images/svg/phone.svg')}" alt="" data-uk-svg></span><span>${P.contact.phone}</span></a><a href="mailto:${P.contact.email}" title="E-mail" class="next-link white"><span class="ico"><img loading="lazy" src="${u('/www/Development/images/svg/email.svg')}" alt="" data-uk-svg></span><span>${P.contact.email}</span></a></div></div></div>`);
 	const boHtml = bo.outerHTML;
 
 	const similar = U.filter(y => y !== x).sort((a, b) => (a.dispo !== x.dispo) - (b.dispo !== x.dispo) || Math.abs(a.area - x.area) - Math.abs(b.area - x.area)).slice(0, 4);
