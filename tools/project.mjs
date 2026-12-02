@@ -26,7 +26,7 @@ const floorUrl = f => u(`/${f}-np/`);
 const IMG = n => u(`/project/img/${n}`);
 // Video v úvodu (Magnific: 2 záběry exteriéru + interiér) — když chybí, úvod střídá vizualizace
 const HERO_VIDEO = fss.existsSync(path.join(ROOT, 'project', 'media', 'hero-1920.mp4'));
-const MEDIA_V = 1; // zvýšit při výměně videa (mezipaměť prohlížeče)
+const MEDIA_V = 3; // zvýšit při výměně videa (mezipaměť prohlížeče)
 const viz = (i, w = 1440) => IMG(`viz-${i}-${w}.webp`);
 const foto = (id, w = 1600) => IMG(`foto-${id}-${w}.webp`);
 const plan = no => IMG(`plans/byt-${no}.webp`);

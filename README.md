@@ -51,7 +51,9 @@ fotografie hrubé stavby 8–9/2026, katalog 10/2025. Místa v okolí: OpenStree
 ## Mimo rozsah / další krok
 
 - Logo a brand projektu nejsou součástí zakázky — v návrhu je jen textové označení „Byty v zahradách“.
-- Úvod: video 13,7 s z Magnificu (Kling 2.5) — 2 záběry z upravených JPEGů 3 a 4, interiér 2+kk podle textového popisu (ilustrační, ne podle konkrétního bytu); `project/media/`, při výměně zvýšit `MEDIA_V` v tools/project.mjs.
+- Úvod: video 26,5 s z Magnificu (Kling 2.5, bez zvuku) — ulice (JPEG 4) → 4 interiéry od Filipa
+  (`podklady/nove_vizu_interiery_filip`: obývák s balkonem, kuchyň, ložnice, dětský pokoj) → západ slunce (JPEG 3);
+  `project/media/`, při výměně zvýšit `MEDIA_V` v tools/project.mjs (teď 3).
 - Výběr pater (interaktivní dům): rozšířený JPEG vizualizace 5 (výřez v project/make-viz.mjs), silueta a pásy podlaží v tools/project.mjs (FLOOR_LINES, HOUSE_OUTLINE).
 
 ## Připomínky klienta 27. 10. 2026 (zapracováno)
