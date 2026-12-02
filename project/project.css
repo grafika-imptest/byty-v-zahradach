@@ -302,3 +302,14 @@ html.rf-on .flatCard .cardFoot .button:is(:hover, :focus-visible) :is(span, i, .
 /* Legenda mapy: jen zaškrtávátko a název (malé piny byly nerozlišitelné), bez zdvojeného ✔ */
 html.rf-on section.mapContent .mapWrapper .legend p label::after { content: none !important; display: none !important; }
 html.rf-on section.mapContent .mapWrapper .legend p label { font-size: 1.5rem; }
+
+/* Vyhledávání na úvodu: kompaktní lišta podle obsahu (krátké volby nepotřebují celou šířku),
+   zarovnaná k levému okraji textu úvodu, tlačítko s popiskem */
+@media (min-width: 960px) {
+	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__quickSearch { left: var(--rf-gutter) !important; right: auto !important; width: max-content !important; max-width: calc(100% - 2 * var(--bvz-search-inset, 24px)) !important; gap: 2px; }
+	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__quickSearchItem { flex: 0 0 auto !important; width: clamp(140px, 10.5vw, 176px) !important; }
+	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__quickSearchTrigger { width: 100% !important; }
+	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__quickSearchSubmit { display: inline-flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 26px 0 20px !important; margin-left: 6px; font: 600 1.6rem/1 Urbanist, sans-serif; color: #fff; white-space: nowrap; }
+	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__quickSearchSubmit .uk-hidden { display: inline !important; position: static !important; width: auto !important; height: auto !important; clip: auto !important; overflow: visible !important; }
+	html.rf-on section.panoramaHero.rfVideoHero .panoramaHero__quickSearchSubmit .mdi { font-size: 2.2rem; }
+}
