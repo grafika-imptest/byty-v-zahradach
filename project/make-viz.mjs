@@ -29,4 +29,14 @@ for (let i = 1; i <= 5; i++) {
 			ff(inp, vf, path.join(OUT, 'house-1600x800.webp'));
 	}
 }
+// Interiéry 6–9 od Filipa (12/2026) — verze bez nápisu „Ilustrační vizualizace“ (smazaný v Magnificu),
+// ilustrační povaha je uvedená v popiscích na webu.
+const INT = path.resolve(import.meta.dirname, '../podklady/nove_vizu_interiery_filip/bez_napisu');
+['INT_01_obyvak', 'INT_02_kuchyn', 'INT_03_loznice', 'INT_04_detsky_pokoj'].forEach((f, k) => {
+	const inp = path.join(INT, f + '.png'), i = 6 + k;
+	if (!fs.existsSync(inp)) { used[i] = 'chybí ' + f; return; }
+	for (const w of [2400, 1440, 800]) ff(inp, `scale=${w}:-2`, path.join(OUT, `viz-${i}-${w}.webp`));
+	ff(inp, 'scale=1440:-2', path.join(OUT, `viz-${i}-1440.jpg`), false);
+	used[i] = f;
+});
 console.log('vizualizace:', used);

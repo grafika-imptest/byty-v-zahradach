@@ -16,7 +16,9 @@ node tools/bvz-snap.mjs <cesta> <šířka> full # screenshot do snaps/
 - `tools/build.mjs` — statická kopie šablony + vrstva úprav (`refine/`), stejné jako u Brave Development.
 - `tools/project.mjs` — nasadí projekt: barevnost, hlavička/patička, stránky, mapy, odstraní stránky mimo rozsah.
 - `project/data.mjs` — veškerá data projektu (fakta, 34 bytů, standardy, místa v okolí, aktuality, barvy).
-- `project/make-viz.mjs` — webové verze vizualizací (upravené JPEGy mají přednost před PDF).
+- `project/make-viz.mjs` — webové verze vizualizací 1–5 (exteriéry; upravené JPEGy mají přednost před PDF) a 6–9
+  (interiéry od Filipa bez nápisu, `podklady/nove_vizu_interiery_filip/bez_napisu`). Interiéry: galerie na úvodu, O projektu,
+  Standardy, Financování a detail bytu (podle dispozice 1+kk obývák, 2+kk kuchyň, 3+kk ložnice) — popisky „Ilustrační vizualizace interiéru“.
 - `project/make-plans.mjs` — výřezy půdorysů bytů a podlaží z dispozic 15. 10. 2026.
 
 ## Rozsah (dle zadání)
