@@ -256,8 +256,10 @@ html.rf-on section.vizualize.rfVizBanner .maping > :is(img.map, div.map, .rfHous
 	aspect-ratio: 2 / 1; transform: translateX(-50%); margin: 0 !important; z-index: 2;
 }
 html.rf-on section.vizualize.rfVizBanner .maping > .rfHouseOutline { z-index: 5; max-width: none !important; } /* UIkit: svg { max-width: 100% } */
-/* okolí obrázku: stejná vizualizace rozmazaná přes celou šířku */
-html.rf-on section.vizualize.rfVizBanner .maping::before { content: ''; position: absolute; inset: -30px; z-index: 0; background: url('img/house-1600x800.webp') center / cover; filter: blur(24px) saturate(1.1); }
+/* okolí obrázku: vizualizace rozšířená do stran v Magnificu (4000×800, původní obrázek přesně uprostřed 1200–2800 px)
+   → pozadí má stejnou výšku jako obrázek a je vystředěné, takže navazuje bez švu; rozmazaná verze jen jako podklad pro extrémně široká okna */
+html.rf-on section.vizualize.rfVizBanner .maping::before { content: ''; position: absolute; inset: 0; z-index: 1; background: url('img/house-wide-4000x800.webp') center / auto 100% no-repeat; }
+html.rf-on section.vizualize.rfVizBanner .maping { background: #47593a; }
 html.rf-on section.vizualize.rfVizBanner .maping::after { display: none; }
 html.rf-on .rfVizOverlay {
 	position: absolute; z-index: 6; inset: 0 auto 0 0; width: min(560px, 60%);
@@ -386,4 +388,61 @@ section.topContact .entityBox .content a { display: inline-flex; align-items: ce
 	html.rf-on section.rfLead.bvzHasAgent .bvzAgentCut { right: auto; }
 	html.rf-on .bvzAgentCol .rfLead__card { padding: 32px 44px 32px 72px !important; justify-content: flex-start; width: max-content; max-width: 100%; margin-left: auto !important; margin-right: 56px !important; position: relative; top: -48px; min-height: 0; }
 	html.rf-on .bvzAgentCol { justify-content: flex-end; }
+}
+/* Kontakt: karta makléře — fotka uvnitř karty s odsazením, pevná mezera k textu */
+html.rf-on section.topContact .entityBox { padding: clamp(28px, 3vw, 44px) !important; gap: clamp(24px, 2.4vw, 36px); align-items: center; }
+html.rf-on section.topContact .entityBox .rfAvatar { margin: 0 !important; flex: 0 0 auto; }
+html.rf-on section.topContact .entityBox .rfAvatar--photo { width: 136px; height: 136px; box-shadow: 0 0 0 4px rgba(255,255,255,.18); }
+html.rf-on section.topContact .entityBox .content { flex: 1 1 auto; min-width: 0; margin: 0 !important; padding: 0 !important; }
+@media (max-width: 639px) {
+	html.rf-on section.topContact .entityBox { flex-direction: column; align-items: flex-start; }
+	html.rf-on section.topContact .entityBox .rfAvatar--photo { width: 104px; height: 104px; }
+}
+
+/* --- Výběr bytů: přepínač variant + Varianta 2 (rozvržení podle šablony Brave) --------------- */
+html:not(.bvz-v2) .bvzV2Only { display: none !important; }
+.bvzVariant { position: fixed; left: 16px; bottom: 16px; z-index: 900; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #2f3a29; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+.bvzVariant button { padding: 9px 16px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: 600 1.3rem/1 Urbanist, sans-serif; cursor: pointer; }
+.bvzVariant button[aria-pressed="true"] { background: #fff; color: #2f3a29; }
+@media (max-width: 1199px) { .bvzVariant button[data-bvz-variant="2"]::after { content: ' (od 1200 px)'; font-weight: 500; opacity: .7; } }
+@media (max-width: 767px) { .bvzVariant { bottom: 78px; } } /* nad mobilní lištou */
+
+@media (min-width: 1200px) {
+	html.bvz-v2 section.projectListTitle.bvzV2Only { padding: clamp(24px, 3vw, 40px) 0 8px; }
+	html.bvz-v2 .bvzV2Title { margin: 0; font-size: clamp(3.6rem, 3.6vw, 5.2rem); }
+	html.bvz-v2 .unitsLayout .layoutGrid { display: grid !important; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr) !important; gap: 0 clamp(24px, 2.4vw, 44px) !important; align-items: start; }
+	html.bvz-v2 .unitsLayout .layoutGrid > .layoutSide { position: sticky; top: calc(var(--rf-nav-offset, 90px) + 16px); width: auto !important; max-width: none !important; }
+	html.bvz-v2 .unitsLayout .layoutGrid > .layoutMain { width: auto !important; max-width: none !important; }
+	html.bvz-v2 .layoutSide > .rfFloorLinks { display: none; }
+	/* vlevo: dům + půdorys */
+	html.bvz-v2 .rfListVisual { display: grid !important; gap: 14px; }
+	html.bvz-v2 .rfListVisual section.vizualize, html.bvz-v2 .rfListVisual section.vizualize .container { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; }
+	html.bvz-v2 .rfListVisual section.vizualize .maping { width: 100% !important; margin: 0 !important; border-radius: var(--rf-radius-lg, 16px); overflow: hidden; }
+	html.bvz-v2 .rfListVisual .rfVizOverlay { display: none; }
+	html.bvz-v2 .bvzFloorPrev { margin: 0; padding: 14px 18px 16px; border: 1px solid rgb(0 0 0 / .08); border-radius: var(--rf-radius-lg, 16px); background: #fff; }
+	html.bvz-v2 .bvzFloorPrev .floorPreview__label { margin: 0 0 8px; font: 600 1.3rem/1.3 Urbanist, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #555; }
+	html.bvz-v2 .bvzFloorPrev .frame { position: relative; }
+	html.bvz-v2 .bvzFloorPrev .frame img { display: block; width: 100%; height: auto; max-height: calc(100vh - var(--rf-nav-offset, 90px) - 23vw * .5 - 120px); object-fit: contain; }
+	html.bvz-v2 .bvzFloorPrev .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+	html.bvz-v2 .bvzFloorPrev polygon { fill: rgb(97 121 82 / .35); stroke: var(--rf-green, #617952); stroke-width: .5; vector-effect: non-scaling-stroke; transition: all .25s ease; }
+	html.bvz-v2 .bvzFloorPrev__hint { margin: 8px 0 0; font: 500 1.25rem/1.4 Urbanist, sans-serif; color: #777; }
+	/* vpravo: zafixovaná lišta filtrů */
+	html.bvz-v2 .rfFilterBar { position: sticky; top: calc(var(--rf-nav-offset, 90px) + 8px); z-index: 60; margin: 0 0 20px; padding: 12px 14px; border: 1px solid rgb(0 0 0 / .08); border-radius: var(--rf-radius-lg, 16px); background: rgb(255 255 255 / .97); box-shadow: 0 4px 16px rgb(0 0 0 / .06); backdrop-filter: blur(8px); }
+	html.bvz-v2 .rfFilterBar .rfFilter { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+	html.bvz-v2 .rfFilterBar .rfFilter__group { position: relative; display: block; }
+	html.bvz-v2 .rfFilterBar .rfFilter__label { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid rgb(0 0 0 / .14); border-radius: 999px; background: #fff; color: var(--bvz-anthracite, #2b2b2b); font: 600 1.5rem/1 Urbanist, sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; user-select: none; }
+	html.bvz-v2 .rfFilterBar .rfFilter__label::after { content: ''; width: 7px; height: 7px; margin: -3px 0 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; }
+	html.bvz-v2 .rfFilterBar .rfFilter__group.is-open .rfFilter__label::after { transform: rotate(-135deg); margin-top: 4px; }
+	html.bvz-v2 .rfFilterBar .rfFilter__label:not([data-n=""])::before { content: attr(data-n); order: 2; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--rf-green, #617952); color: #fff; font-size: 1.2rem; }
+	html.bvz-v2 .rfFilterBar .rfFilter__label:not([data-n=""]) { border-color: var(--rf-green, #617952); }
+	html.bvz-v2 .rfFilterBar .rfFilter__label:hover, html.bvz-v2 .rfFilterBar .rfFilter__group.is-open .rfFilter__label { border-color: var(--rf-green, #617952); }
+	html.bvz-v2 .rfFilterBar .rfFilter__chips { display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 5; flex-wrap: wrap; gap: 6px; width: max-content; max-width: 340px; padding: 12px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgb(0 0 0 / .14); }
+	html.bvz-v2 .rfFilterBar .rfFilter__group.is-open .rfFilter__chips { display: flex; }
+	html.bvz-v2 .rfFilterBar .rfFilter__reset { margin-left: auto; }
+	html.bvz-v2 .layoutMain .resultBar { margin-top: 0; }
+}
+@media (min-width: 1200px) {
+	html.bvz-v2 section.projectListTitle.bvzV2Only .container { display: block !important; }
+	html.bvz-v2 section.projectListTitle.bvzV2Only .container > .text { grid-column: auto !important; max-width: none !important; width: 100%; margin: 0 !important; padding: 0 !important; text-align: left !important; }
+	html.bvz-v2 .rfListVisual section.vizualize .rfVizHint { justify-content: flex-start; margin: 0 0 8px; }
 }

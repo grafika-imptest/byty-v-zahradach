@@ -69,3 +69,12 @@ standardy: venkovní žaluzie (přínos pro klimatizaci) a samostatná plynová 
 „omezený výběr podlahových krytin“ bez termínu · fotky stavby jen v Aktualitách (úvod = karty bez fotek,
 O projektu/Standardy = vizualizace) · názvy bytů jen číslem (Byt 107) · nová stránka Financování
 (orientační kalkulačka hypotéky, postup koupě, platební podmínky individuálně) · hover tlačítek čitelný.
+
+## Výběr bytů — dvě varianty (2. 12. 2026)
+
+Přepínač „Varianta 1 / Varianta 2“ vlevo dole (pamatuje si volbu, odkaz `?varianta=2`).
+- **Varianta 1** — široký banner s domem (fotka rozšířená do stran v Magnificu: `project/img/house-wide-4000x800.webp`,
+  původní obrázek přesně uprostřed 1200–2800 px), filtr a podlaží vlevo.
+- **Varianta 2** — rozvržení podle šablony Brave (od 1200 px): vlevo zafixovaná fotka domu (klikací podlaží) + půdorys podlaží
+  se zvýrazněným bytem pod myší, vpravo zafixovaná lišta filtrů (rozbalovací čipy) nad výpisem. Pod 1200 px = varianta 1.
+  Prvky se jen přesouvají (`project/project.js`), styly `.bvz-v2` v project.css.
