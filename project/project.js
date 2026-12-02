@@ -21,6 +21,72 @@
 		play();
 	})();
 
+	/* Výběr bytů: dvě varianty rozvržení (přepínač dole).
+	   1 = široký banner s domem, filtr a podlaží vlevo (původní návrh).
+	   2 = podle šablony Brave (≥ 1200 px): vlevo zafixovaná fotka domu + půdorys podlaží
+	       (zvýrazní byt pod myší), vpravo zafixovaná lišta filtrů nad výpisem.
+	   Prvky se jen přesouvají (mapa domu i filtr si drží svou logiku). */
+	(function () {
+		var sw = $('.bvzVariant'), slot = $('.bvzVizSlot'), bar = $('.rfFilterBar.bvzV2Only');
+		if (!sw || !slot || !bar) return;
+		var root = document.documentElement, banner = $('section.vizualize.rfVizBanner'), side = $('.unitsLayout .layoutSide');
+		var filter = $('[data-rf-filter]'), home = banner && banner.parentNode, homeNext = banner && banner.nextSibling;
+		var wide = window.matchMedia('(min-width: 1200px)'), cur = 1;
+		try { var qv = new URLSearchParams(location.search).get('varianta'); cur = +(qv || localStorage.getItem('bvz-listing-variant') || 1) === 2 ? 2 : 1; if (qv) localStorage.setItem('bvz-listing-variant', cur); } catch (e) {}
+		function apply() {
+			var on = cur === 2 && wide.matches;
+			root.classList.toggle('bvz-v2', on);
+			root.classList.toggle('rf-listing', on); // styly šablony pro tento layout
+			if (banner) {
+				if (on && banner.parentNode !== slot) { slot.appendChild(banner); banner.classList.remove('rfVizBanner'); }
+				if (!on && banner.parentNode === slot) { home.insertBefore(banner, homeNext); banner.classList.add('rfVizBanner'); }
+			}
+			if (filter) {
+				if (on && filter.parentNode !== bar) bar.appendChild(filter);
+				if (!on && filter.parentNode === bar) side.insertBefore(filter, side.firstChild);
+			}
+			$$('[data-bvz-variant]', sw).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.bvzVariant === cur)); });
+			window.dispatchEvent(new Event('resize')); // image mapa domu přepočítá oblasti
+		}
+		sw.addEventListener('click', function (e) {
+			var b = e.target.closest('[data-bvz-variant]'); if (!b) return;
+			cur = +b.dataset.bvzVariant;
+			try { localStorage.setItem('bvz-listing-variant', cur); } catch (x) {}
+			apply();
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		});
+		wide.addEventListener ? wide.addEventListener('change', apply) : wide.addListener(apply);
+		apply();
+
+		// filtr v liště: skupiny jako rozbalovací čipy
+		function closeAll() { $$('.rfFilter__group.is-open').forEach(function (g) { g.classList.remove('is-open'); var l = $('.rfFilter__label', g); if (l) l.setAttribute('aria-expanded', 'false'); }); }
+		document.addEventListener('click', function (e) {
+			var lab = e.target.closest('.bvz-v2 .rfFilterBar .rfFilter__label');
+			if (lab) { var g = lab.parentNode, open = !g.classList.contains('is-open'); closeAll(); g.classList.toggle('is-open', open); lab.setAttribute('aria-expanded', String(open)); return; }
+			if (!e.target.closest('.rfFilter__group')) closeAll();
+		});
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+		function labels() { $$('.rfFilter__label', filter).forEach(function (l) { if (!l.hasAttribute('tabindex')) { l.setAttribute('tabindex', '0'); l.setAttribute('role', 'button'); l.setAttribute('aria-expanded', 'false'); } }); }
+		document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.bvz-v2 .rfFilterBar .rfFilter__label')) { e.preventDefault(); e.target.click(); } });
+		// počet aktivních voleb u čipu
+		function badges() {
+			$$('.rfFilter__group', filter).forEach(function (g) { var n = $$('.rfChip[aria-pressed="true"]', g).length, l = $('.rfFilter__label', g); if (l) l.setAttribute('data-n', n || ''); });
+		}
+		if (filter) { setTimeout(function () { labels(); badges(); }, 0); filter.addEventListener('click', function () { setTimeout(badges, 0); }); }
+
+		// půdorys podlaží: poloha bytu pod myší
+		var img = $('[data-bvz-fp-img]'), poly = $('[data-bvz-fp-poly]'), lab2 = $('[data-bvz-fp-label]');
+		function show(card) {
+			if (!card || !img) return;
+			var src = card.getAttribute('data-unit-floor-plan'); if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+			if (lab2) lab2.textContent = card.getAttribute('data-unit-floor-name') + ' · ' + ($('h3', card) || {}).textContent;
+			try { poly.setAttribute('points', JSON.parse(card.getAttribute('data-unit-floor-polygon')).map(function (p) { return p.x + ',' + p.y; }).join(' ')); } catch (x) {}
+		}
+		var grid = $('[data-rf-units]');
+		if (grid) grid.addEventListener('mouseover', function (e) { var c = e.target.closest('.flatCard'); if (c) show(c); });
+		show($('[data-rf-units] .flatCard'));
+	})();
+
 	/* Výběr bytů: filtr podle dispozice, podlaží, plochy a venkovního prostoru (stav v URL) */
 	(function () {
 		var root = $('[data-rf-filter]'), grid = $('[data-rf-units]');
